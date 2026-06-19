@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trgovina Robe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>Trgovina Robe</h1>
+        <p>Ugodna i jednostavna online kupnja</p>
+      </div>
+      <button id="otvori-kosaricu" class="cart-trigger" type="button" aria-label="Otvori košaricu">
+        <span class="cart-icon" aria-hidden="true">&#128722;</span>
+        <span id="broj-stavki">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Proizvodi</h2>
+      <div class="products" id="products"></div>
+    </section>
+  </main>
+
+  <div id="kosarica-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="kosarica-naslov">
+    <section class="modal-box">
+      <button id="zatvori-kosaricu" class="modal-close" type="button" aria-label="Zatvori">x</button>
+      <h2 id="kosarica-naslov">Košarica</h2>
+      <ul id="lista-kosarice" class="cart-list"></ul>
+      <p id="ukupno" class="total">Ukupno: 0.00 EUR</p>
+      <div id="poruka" class="status-box"></div>
+
+      <div class="cart-actions">
+        <button id="obrisi-sve" type="button">Isprazni košaricu</button>
+        <button id="prikazi-checkout" type="button">Nastavi na checkout</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="checkout-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="checkout-naslov">
+    <section class="modal-box">
+      <button id="zatvori-modal" class="modal-close" type="button" aria-label="Zatvori">x</button>
+      <h2 id="checkout-naslov">Checkout</h2>
+      <form id="checkout-form">
+        <label for="ime">Ime</label>
+        <input type="text" id="ime" required>
+
+        <label for="prezime">Prezime</label>
+        <input type="text" id="prezime" required>
+
+        <label for="adresa">Adresa</label>
+        <input type="text" id="adresa" required>
+
+        <label for="grad">Grad</label>
+        <select id="grad" required>
+          <option value="">Odaberite grad</option>
+          <option value="Zagreb">Zagreb</option>
+          <option value="Split">Split</option>
+          <option value="Rijeka">Rijeka</option>
+          <option value="Osijek">Osijek</option>
+        </select>
+
+        <p class="payment-title">Način plaćanja</p>
+        <label class="radio-line"><input type="radio" name="placanje" value="Plaćanje gotovinom" checked> Plaćanje gotovinom</label>
+        <label class="radio-line"><input type="radio" name="placanje" value="Plaćanje pouzećem"> Plaćanje pouzećem</label>
+
+        <button id="potvrdi-narudzbu" type="submit">Potvrdi narudžbu</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
